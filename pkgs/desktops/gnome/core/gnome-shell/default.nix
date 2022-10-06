@@ -67,13 +67,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "gnome-shell";
-  version = "42.4";
+  version = "42.5";
 
   outputs = [ "out" "devdoc" ];
 
   src = fetchurl {
-    url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
-    sha256 = "h1/ylw6p+3oFUG4yoNUNyRf0G0yjcTS0E3f5yChzxU4=";
+    url = "mirror://gnome/sources/gnome-shell/42/gnome-shell-42.5.tar.xz";
+    sha256 = "05yr7qxjdjyf3m7nf5nbam2576gl11c8rwph72q928bni3kxc5ag";
   };
 
   patches = [
@@ -181,10 +181,6 @@ stdenv.mkDerivation rec {
 
   postPatch = ''
     patchShebangs src/data-to-c.pl
-
-    # We can generate it ourselves.
-    rm -f man/gnome-shell.1
-    rm data/theme/gnome-shell.css
   '';
 
   preFixup = ''
